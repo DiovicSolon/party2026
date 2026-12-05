@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Admin • Secret Santa</title>
+<title>🔐 Admin • Secret Santa</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* ============ DESIGN SYSTEM ============ */
   :root {
     --bg-0:#050608; --bg-2:#10141f;
     --surface:rgba(255,255,255,0.03); --surface-hover:rgba(255,255,255,0.08);
@@ -15,164 +15,80 @@
     --accent-red:#ff3366; --accent-gold:#ffb648; --accent-purple:#8b5cf6;
     --success:#10b981; --danger:#ef4444;
     --gradient-brand:linear-gradient(135deg,#ff3366 0%,#ffb648 100%);
-    --shadow-sm:0 4px 12px rgba(0,0,0,0.3);
-    --shadow-md:0 12px 32px rgba(0,0,0,0.4);
-    --shadow-lg:0 24px 64px -12px rgba(0,0,0,0.8);
-    --shadow-glow:0 0 40px -10px rgba(255,51,102,0.6);
+    --shadow-sm:0 4px 12px rgba(0,0,0,0.3); --shadow-md:0 12px 32px rgba(0,0,0,0.4); --shadow-lg:0 24px 64px -12px rgba(0,0,0,0.8); --shadow-glow:0 0 40px -10px rgba(255,51,102,0.6);
     --radius-sm:12px; --radius-md:18px; --radius-lg:28px;
-    --ease-spring:cubic-bezier(0.175,0.885,0.32,1.275);
-    --ease-smooth:cubic-bezier(0.22,1,0.36,1);
+    --ease-spring:cubic-bezier(0.175,0.885,0.32,1.275); --ease-smooth:cubic-bezier(0.22,1,0.36,1);
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { height:100%; overflow-x:hidden; background-color:var(--bg-0); }
-  body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; color:var(--text-0); min-height:100vh; min-height:100dvh; -webkit-font-smoothing:antialiased; position:relative; }
-  body::before, body::after { content:''; position:fixed; border-radius:50%; filter:blur(120px); opacity:.25; pointer-events:none; z-index:0; animation:float 24s ease-in-out infinite; }
-  body::before { width:600px; height:600px; background:radial-gradient(circle,#ff3366 0%,transparent 70%); top:-200px; left:-200px; }
-  body::after { width:700px; height:700px; background:radial-gradient(circle,#8b5cf6 0%,transparent 70%); bottom:-300px; right:-200px; animation-delay:-12s; }
-  @keyframes float { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(60px,-60px) scale(1.1)} }
-
-  #app { position:relative; z-index:1; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+  body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; color:var(--text-0); min-height:100vh; min-height:100dvh; -webkit-font-smoothing:antialiased; background:radial-gradient(ellipse at 50% -10%,#161a26 0%,#0a0c12 50%,#050608 100%) fixed; }
+  #app { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
   .view { display:none; flex:1; animation:fadeIn .6s var(--ease-smooth); }
   .view.active { display:flex; }
   @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
 
-  /* ============ AUTH ============ */
   #authView { align-items:center; justify-content:center; padding:24px; }
   .auth-card { width:100%; max-width:420px; background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01)); border:1px solid var(--border); border-radius:var(--radius-lg); padding:48px 36px; backdrop-filter:blur(32px); box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.1); }
   .brand { text-align:center; margin-bottom:40px; }
-  .brand-icon { display:inline-flex; align-items:center; justify-content:center; width:72px; height:72px; border-radius:20px; background:var(--gradient-brand); font-size:34px; margin-bottom:20px; box-shadow:var(--shadow-glow); animation:pulse 4s ease-in-out infinite; }
-  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
-  .brand h1 { font-family:'Playfair Display',serif; font-size:32px; font-weight:800; letter-spacing:-.02em; background:var(--gradient-brand); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px; }
-  .brand p { font-size:14px; color:var(--text-1); letter-spacing:.02em; }
-  .tabs { display:flex; gap:4px; background:rgba(0,0,0,0.4); border-radius:var(--radius-sm); padding:4px; margin-bottom:32px; border:1px solid var(--border); }
-  .tab { flex:1; padding:12px; text-align:center; font-size:14px; font-weight:600; color:var(--text-1); border-radius:8px; cursor:pointer; transition:all .3s var(--ease-smooth); user-select:none; }
-  .tab.active { background:var(--surface-hover); color:var(--text-0); box-shadow:var(--shadow-sm); }
+  .brand-icon { display:inline-flex; align-items:center; justify-content:center; width:72px; height:72px; border-radius:20px; background:var(--gradient-brand); font-size:34px; margin-bottom:20px; box-shadow:var(--shadow-glow); }
+  .brand h1 { font-family:'Playfair Display',serif; font-size:32px; font-weight:800; background:var(--gradient-brand); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px; }
+  .brand p { font-size:14px; color:var(--text-1); }
   .form-group { margin-bottom:20px; }
   .form-group label { display:block; font-size:12px; font-weight:600; color:var(--text-1); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase; }
   .input-wrap { position:relative; }
-  .input-wrap input { width:100%; padding:16px; background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-0); font-size:15px; font-family:inherit; transition:all .3s var(--ease-smooth); outline:none; }
-  .input-wrap input:focus { border-color:var(--accent-red); background:rgba(0,0,0,0.5); box-shadow:0 0 0 4px rgba(255,51,102,0.15); }
-  .toggle-pass { position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text-2); cursor:pointer; padding:8px; border-radius:8px; display:flex; }
-  .toggle-pass:hover { color:var(--text-0); }
-  .toggle-pass svg { width:20px; height:20px; }
-  .btn { width:100%; padding:16px; border:none; border-radius:var(--radius-sm); font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; transition:all .3s var(--ease-spring); position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+  .input-wrap input { width:100%; padding:16px; background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-0); font-size:15px; font-family:inherit; outline:none; }
+  .input-wrap input:focus { border-color:var(--accent-red); box-shadow:0 0 0 4px rgba(255,51,102,0.15); }
+  .btn { width:100%; padding:16px; border:none; border-radius:var(--radius-sm); font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; transition:all .3s var(--ease-spring); display:inline-flex; align-items:center; justify-content:center; gap:10px; }
   .btn-primary { background:var(--gradient-brand); color:#fff; box-shadow:0 10px 24px -8px rgba(255,51,102,0.6); }
   .btn-primary:hover:not(:disabled) { transform:translateY(-2px); }
   .btn-primary:disabled { opacity:.6; cursor:not-allowed; }
-  .btn.loading { pointer-events:none; color:transparent; }
-  .btn.loading::after { content:''; position:absolute; width:20px; height:20px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; }
-  @keyframes spin { to{transform:rotate(360deg)} }
   .form-error { background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#fca5a5; font-size:13px; padding:14px; border-radius:var(--radius-sm); margin-bottom:20px; display:none; }
   .form-error.show { display:block; }
-
-  /* ============ DASHBOARD ============ */
-  #dashboardView { flex-direction:column; padding:20px; }
-  .topbar { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:var(--radius-md); backdrop-filter:blur(20px); margin-bottom:24px; gap:16px; box-shadow:var(--shadow-sm); }
-  .user-chip { display:flex; align-items:center; gap:16px; min-width:0; }
-  .avatar { width:48px; height:48px; border-radius:14px; background:var(--gradient-brand); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; flex-shrink:0; }
-  .user-meta { min-width:0; }
-  .user-meta .name { font-size:16px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .user-meta .email { font-size:13px; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .icon-btn { width:44px; height:44px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:var(--surface); border:1px solid var(--border); border-radius:12px; color:var(--text-1); cursor:pointer; transition:all .3s var(--ease-spring); }
-  .icon-btn:hover { background:var(--surface-hover); color:var(--text-0); border-color:var(--border-strong); }
-  .icon-btn svg { width:20px; height:20px; }
-  .container { max-width:1200px; margin:0 auto; width:100%; flex:1; }
-  .grid { display:grid; grid-template-columns:1fr; gap:24px; align-items:start; }
-  @media (min-width:950px) { .grid{grid-template-columns:1.1fr .9fr} #dashboardView{padding:32px} }
-  .panel { background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01)); border:1px solid var(--border); border-radius:var(--radius-lg); padding:32px; backdrop-filter:blur(24px); position:relative; overflow:hidden; box-shadow:var(--shadow-md); }
-  .panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; gap:12px; }
-  .panel-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:700; letter-spacing:-.01em; }
-  .panel-subtitle { font-size:14px; color:var(--text-1); margin-top:6px; }
-
-  /* Wheel */
-  .wheel-wrap { display:flex; flex-direction:column; align-items:center; gap:32px; padding:10px 0; }
-  .wheel-stage { position:relative; width:min(400px,100%); aspect-ratio:1; display:flex; align-items:center; justify-content:center; }
-  .wheel-pointer { position:absolute; top:-16px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:18px solid transparent; border-right:18px solid transparent; border-top:32px solid var(--accent-gold); filter:drop-shadow(0 6px 16px rgba(255,182,72,0.8)); z-index:10; }
-  .wheel-pointer.spinning { animation:pointerVibrate .1s ease-in-out infinite alternate; }
-  @keyframes pointerVibrate { from{transform:translateX(-50%) rotate(-6deg)} to{transform:translateX(-50%) translateY(4px) rotate(6deg)} }
-  #wheelCanvas { width:100%; height:100%; border-radius:50%; box-shadow:0 0 0 8px rgba(255,255,255,0.03), 0 24px 64px -10px rgba(0,0,0,0.8), 0 0 100px -20px rgba(255,51,102,0.3); }
-  .wheel-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:76px; height:76px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#2a2f3f,#050608); border:4px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:32px; z-index:5; }
-  .spin-btn { padding:18px 56px; font-size:18px; font-weight:700; font-family:inherit; border-radius:50px; background:var(--gradient-brand); color:#fff; border:none; cursor:pointer; box-shadow:0 12px 40px -10px rgba(255,51,102,0.8); transition:all .4s var(--ease-spring); display:inline-flex; align-items:center; gap:12px; position:relative; overflow:hidden; }
-  .spin-btn:hover:not(:disabled) { transform:translateY(-4px) scale(1.02); }
-  .spin-btn:disabled { opacity:.5; cursor:not-allowed; box-shadow:none; }
-
   .admin-link { display:block; margin-top:20px; padding:14px; text-align:center; border:1px dashed var(--border-strong); border-radius:var(--radius-sm); color:var(--text-1); text-decoration:none; font-size:14px; font-weight:600; }
   .admin-link:hover { color:var(--text-0); border-color:var(--accent-gold); }
 
-  /* Participants */
-  .participants { margin-top:28px; }
-  .participants h4 { font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent-gold); margin-bottom:12px; }
-  .participants ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
-  .participants li { display:flex; justify-content:space-between; gap:12px; padding:12px 14px; background:var(--surface); border:1px solid var(--border); border-radius:10px; font-size:14px; }
-  .participants li span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .participants li span:last-child { flex-shrink:0; font-size:12px; color:var(--text-2); }
-  .participants li.ready span:last-child { color:var(--success); }
-
-  /* Wishlist */
-  .wishlist-form { display:flex; flex-direction:column; gap:14px; }
-  #wishlistContainer { display:flex; flex-direction:column; gap:10px; }
-  .wishlist-item { display:flex; gap:10px; align-items:center; transition:all .2s; }
-  .wishlist-item input { flex:1; min-width:0; padding:14px 16px; background:rgba(0,0,0,0.4); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-0); font-size:14px; font-family:inherit; outline:none; }
-  .wishlist-item input:focus { border-color:var(--accent-purple); box-shadow:0 0 0 4px rgba(139,92,246,0.15); }
-  .remove-btn { width:40px; height:40px; flex-shrink:0; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); color:var(--danger); border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
-  .remove-btn svg { width:18px; height:18px; }
-  .wishlist-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; }
+  #dashboardView { flex-direction:column; padding:20px; }
+  @media (min-width:950px) { #dashboardView{padding:32px} }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:var(--radius-md); gap:16px; box-shadow:var(--shadow-sm); }
+  .container { max-width:1200px; margin:0 auto; width:100%; flex:1; }
+  .stack { display:flex; flex-direction:column; gap:24px; }
+  .panel { background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01)); border:1px solid var(--border); border-radius:var(--radius-lg); padding:32px; box-shadow:var(--shadow-md); }
+  .panel-header { margin-bottom:24px; }
+  .panel-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:700; }
+  .panel-subtitle { font-size:14px; color:var(--text-1); margin-top:6px; }
   .chip-btn { padding:10px 16px; background:var(--surface); border:1px dashed var(--border-strong); color:var(--text-1); border-radius:10px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; }
   .chip-btn:hover:not(:disabled) { background:var(--surface-hover); color:var(--text-0); border-color:var(--accent-purple); }
   .chip-btn.danger { color:#fca5a5; border-color:rgba(239,68,68,0.4); }
   .chip-btn:disabled { opacity:.4; cursor:not-allowed; }
-
-  /* Status */
-  .status-banner { padding:16px 20px; border-radius:var(--radius-md); font-size:15px; font-weight:500; margin-bottom:24px; }
+  .status-banner { padding:16px 20px; border-radius:var(--radius-md); font-size:15px; font-weight:500; }
   .status-banner.success { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); color:#34d399; }
-  .status-banner.info { background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.3); color:#a78bfa; }
-
-  /* Match card */
-  .match-card { background:linear-gradient(145deg,rgba(255,51,102,0.1),rgba(139,92,246,0.1)); border:1px solid rgba(255,51,102,0.3); border-radius:var(--radius-lg); padding:32px 20px; text-align:center; margin-bottom:24px; display:none; }
-  .match-card.show { display:block; animation:matchPop .8s var(--ease-spring); }
-  @keyframes matchPop { from{opacity:0; transform:scale(.9) translateY(20px)} to{opacity:1; transform:scale(1)} }
-  .match-label { font-size:13px; text-transform:uppercase; letter-spacing:.15em; color:var(--text-1); margin-bottom:12px; font-weight:600; }
-  .match-name { font-family:'Playfair Display',serif; font-size:38px; font-weight:800; background:var(--gradient-brand); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:24px; word-break:break-word; }
-  .match-wishlist { text-align:left; background:rgba(0,0,0,0.4); border-radius:var(--radius-sm); padding:20px; border:1px solid var(--border); }
-  .match-wishlist h4 { font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent-gold); margin-bottom:16px; }
-  .match-wishlist ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
-  .match-wishlist li { font-size:14px; padding:12px 16px; background:rgba(255,255,255,0.03); border-radius:8px; border-left:3px solid var(--accent-red); word-break:break-word; }
-
-  #confettiCanvas { position:fixed; inset:0; pointer-events:none; z-index:9998; display:none; }
-  #confettiCanvas.show { display:block; }
+  .status-banner.info { background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.35); color:#c4b5fd; }
+  .status-banner.bad { background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.4); color:#fca5a5; }
+  #checkBox { margin-bottom:24px; }
   .hidden { display:none !important; }
 
-  @media (max-width:600px) {
-    .auth-card{padding:36px 24px} .panel{padding:24px 20px} .brand h1{font-size:28px}
-    .topbar{padding:12px 16px} .panel-title{font-size:22px} .match-name{font-size:32px}
-    .spin-btn{padding:16px 40px; font-size:16px} .wheel-center{width:60px; height:60px; font-size:26px}
-  }
-
-  /* Photos */
-  .avatar { overflow:hidden; }
-  .avatar img, .thumb img { width:100%; height:100%; object-fit:contain; display:block; background:#10141f; }
+  .avatar-img, .thumb img { width:100%; height:100%; object-fit:contain; display:block; background:#10141f; }
   .thumb { width:40px; height:40px; border-radius:50%; overflow:hidden; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; background:var(--gradient-brand); color:#fff; font-size:13px; font-weight:800; }
-  .thumb.big { width:110px; height:110px; font-size:30px; border:3px solid var(--accent-gold); }
   .who { display:flex; align-items:center; gap:12px; min-width:0; }
 
-  .modal { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,0.75); backdrop-filter:blur(6px); }
+  .modal { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px); }
   .modal .auth-card { background:var(--bg-2); padding:32px 24px; }
   .modal h3 { font-size:19px; margin-bottom:10px; line-height:1.4; }
   .modal p { font-size:14px; color:var(--text-1); margin-bottom:16px; }
   .modal .input-wrap { margin-bottom:16px; }
-  .modal .chip-btn { width:100%; justify-content:center; margin-top:10px; }
+  .modal .chip-btn { width:100%; margin-top:10px; }
   .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:24px; }
   .stat { padding:18px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); }
   .stat b { display:block; font-size:30px; }
   .stat span { font-size:12px; color:var(--text-1); }
   .controls { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
   .controls .btn { width:auto; padding:16px 28px; }
-  .stack { display:flex; flex-direction:column; gap:24px; }
   .table-wrap { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
   th, td { text-align:left; padding:14px 10px; border-bottom:1px solid var(--border); }
   th { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent-gold); }
   td small { display:block; color:var(--text-2); word-break:break-all; }
+  tr.problem td { background:rgba(239,68,68,0.07); }
   .ok { color:var(--success); } .wait { color:var(--accent-gold); } .no { color:#fca5a5; }
 </style>
 </head>
@@ -203,7 +119,7 @@
 
   <section class="view" id="dashboardView">
     <div class="container stack">
-      <div class="topbar" style="margin-bottom:0">
+      <div class="topbar">
         <div class="panel-title">🎄 Admin Panel</div>
         <button class="chip-btn" id="logoutBtn">Sign Out</button>
       </div>
@@ -211,18 +127,18 @@
 
       <div class="panel">
         <div class="panel-header">
-          <div>
-            <div class="panel-title">🎡 Wheel Control</div>
-            <div class="panel-subtitle" id="gameText">Loading...</div>
-          </div>
+          <div class="panel-title">🎡 Wheel Control</div>
+          <div class="panel-subtitle" id="gameText">Loading...</div>
         </div>
         <div class="stats">
           <div class="stat"><b id="sTotal">0</b><span>Participants</span></div>
           <div class="stat"><b id="sReady">0</b><span>Ready to join</span></div>
           <div class="stat"><b id="sMatched">0</b><span>Matched</span></div>
+          <div class="stat"><b id="sUnique">0</b><span>Unique matches</span></div>
           <div class="stat"><b id="sUnmatched">0</b><span>Not matched yet</span></div>
           <div class="stat"><b id="sSpun">0</b><span>Already spun</span></div>
         </div>
+        <div id="checkBox"></div>
         <div class="controls">
           <button class="btn btn-primary" id="startBtn" disabled>▶ Start Exchange Gift</button>
           <button class="chip-btn" id="pauseBtn" disabled>⏸ Pause / Stop spinning</button>
@@ -232,14 +148,12 @@
 
       <div class="panel">
         <div class="panel-header">
-          <div>
-            <div class="panel-title">👥 Participants</div>
-            <div class="panel-subtitle">Who they got stays secret, even from the admin page</div>
-          </div>
+          <div class="panel-title">👥 Participants</div>
+          <div class="panel-subtitle">Who they got stays hidden. You only see if each match is unique.</div>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Participant</th><th>Wishlist</th><th>Match</th><th>Spin</th><th></th></tr></thead>
+            <thead><tr><th>Participant</th><th>Wishlist</th><th>Match check</th><th>Spin</th><th></th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
         </div>
@@ -263,11 +177,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, onValue, update, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// ---- Firebase config ----
 const firebaseConfig = {
   apiKey: "AIzaSyBcKL9UfQTv0Jhl6aW2Mb2SLJLqWxCNlJc",
   authDomain: "party-a97a5.firebaseapp.com",
-  // IMPORTANT: copy the exact URL from Firebase Console > Realtime Database
   databaseURL: "https://party-a97a5-default-rtdb.firebaseio.com",
   projectId: "party-a97a5",
   storageBucket: "party-a97a5.firebasestorage.app",
@@ -276,16 +188,14 @@ const firebaseConfig = {
   measurementId: "G-Q8T7EPNZKB"
 };
 
-// A separate app name keeps the admin login apart from participant logins
 const app = initializeApp(firebaseConfig, 'admin');
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-// The password is NOT stored in this file. Firebase Authentication checks it.
 const ADMIN_USERNAME = 'Admin123';
 const ADMIN_EMAIL = 'admin123@secretsanta.app';
-const MIN_ITEMS = 3;      // wishlist items needed to join the draw
-const MIN_PEOPLE = 3;     // fewer than 3 would only swap gifts
+const MIN_ITEMS = 3;
+const MIN_PEOPLE = 3;
 
 const $ = (id) => document.getElementById(id);
 const data = {};
@@ -296,12 +206,9 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function addStatus(type, msg) {
-  $('statusArea').innerHTML = `<div class="status-banner ${type}" style="margin:0">${escapeHtml(msg)}</div>`;
+  $('statusArea').innerHTML = `<div class="status-banner ${type}">${escapeHtml(msg)}</div>`;
 }
-function alertStatus(msg) {
-  addStatus('info', msg);
-  alert(msg);
-}
+function alertStatus(msg) { addStatus('info', msg); alert(msg); }
 function showAuthError(msg) {
   $('authError').textContent = msg;
   $('authError').classList.add('show');
@@ -322,36 +229,41 @@ $('loginForm').addEventListener('submit', async (e) => {
 });
 $('logoutBtn').addEventListener('click', () => signOut(auth));
 
+const KEYS = ['users', 'photos', 'wishlists', 'game', 'included', 'revealed'];
+let assignmentsDenied = false;
+
 onAuthStateChanged(auth, (user) => {
   unsubscribers.forEach(u => u());
   unsubscribers = [];
   Object.keys(data).forEach(k => delete data[k]);
+  assignmentsDenied = false;
   $('statusArea').innerHTML = '';
   $('resetModal').classList.add('hidden');
   const isAdmin = user?.email === ADMIN_EMAIL;
   $('authView').classList.toggle('active', !isAdmin);
   $('dashboardView').classList.toggle('active', isAdmin);
   if (!isAdmin) { $('loginForm').reset(); if (user) signOut(auth); return; }
-  // Note: assignments (who gives to whom) are never read here
-  ['users', 'photos', 'wishlists', 'game', 'included', 'revealed'].forEach(key => {
+  KEYS.forEach(key => {
     unsubscribers.push(onValue(ref(db, key), s => { data[key] = s.val() || {}; render(); },
       err => addStatus('info', `Cannot read ${key}: ${err.message}`)));
   });
+  // Only used to check that every match is unique. Partner names are never shown.
+  unsubscribers.push(onValue(ref(db, 'assignments'), s => { data.assignments = s.val() || {}; assignmentsDenied = false; render(); },
+    () => { assignmentsDenied = true; delete data.assignments; render(); }));
 });
 
-const loaded = () => ['users', 'photos', 'wishlists', 'game', 'included', 'revealed'].every(k => data[k]);
+const loaded = () => KEYS.every(k => data[k]);
 const itemCount = (uid) => Object.values(data.wishlists[uid]?.items || {}).filter(Boolean).length;
 const photoOf = (uid) => {
   const src = data.photos[uid];
   return typeof src === 'string' && src.startsWith('data:image/jpeg;base64,') ? src : null;
 };
-function thumbHtml(uid, name, big) {
+function thumbHtml(uid, name) {
   const src = photoOf(uid);
-  return `<span class="thumb${big ? ' big' : ''}">${src ? `<img src="${escapeHtml(src)}" alt="">` : escapeHtml(String(name || '?').slice(0, 2).toUpperCase())}</span>`;
+  return `<span class="thumb">${src ? `<img src="${escapeHtml(src)}" alt="">` : escapeHtml(String(name || '?').slice(0, 2).toUpperCase())}</span>`;
 }
 const readyUids = () => Object.keys(data.users).filter(uid => itemCount(uid) >= MIN_ITEMS && photoOf(uid));
 
-// Returns why the draw cannot start, or null if everyone is ready
 function startProblem() {
   const all = Object.keys(data.users);
   const waiting = all.filter(uid => !readyUids().includes(uid));
@@ -366,19 +278,53 @@ function startProblem() {
   return null;
 }
 
+// Checks each person's match WITHOUT showing who it is.
+// Unique = nobody else has the same match, not themselves, and not a simple swap.
+function checkMatches(open) {
+  const result = {};
+  if (!open || !data.assignments) return result;
+  const takenBy = {};
+  Object.values(data.assignments).forEach(a => { if (a?.partner) takenBy[a.partner] = (takenBy[a.partner] || 0) + 1; });
+  Object.keys(data.users).filter(uid => data.included[uid]).forEach(uid => {
+    const p = data.assignments[uid]?.partner;
+    if (!p) result[uid] = { ok: false, cls: 'no', text: '✗ No match saved' };
+    else if (p === uid) result[uid] = { ok: false, cls: 'no', text: '✗ Matched to themselves' };
+    else if (!data.users[p]) result[uid] = { ok: false, cls: 'no', text: '✗ Match was removed' };
+    else if (takenBy[p] > 1) result[uid] = { ok: false, cls: 'no', text: `✗ Duplicate: ${takenBy[p]} people have the same match` };
+    else if (data.assignments[p]?.partner === uid) result[uid] = { ok: true, cls: 'wait', text: '⚠ Unique, but swapping with each other' };
+    else result[uid] = { ok: true, cls: 'ok', text: '✓ Unique 🔒' };
+  });
+  // Someone nobody gives to means somebody else is doubled up
+  const receivers = new Set(Object.values(data.assignments).map(a => a?.partner));
+  const noGift = Object.keys(data.users).filter(uid => data.included[uid] && !receivers.has(uid));
+  return { per: result, noGift };
+}
+
 function render() {
   if (!loaded()) return;
   const paused = data.game.status === 'paused';
-  const open = paused || data.game.status === 'open'; // draw has started
+  const open = paused || data.game.status === 'open';
   const all = Object.keys(data.users);
   const ready = readyUids();
   const matched = open ? all.filter(uid => data.included[uid]) : [];
+  const check = checkMatches(open);
+  const per = check.per || {};
+  const uniqueCount = Object.values(per).filter(r => r.ok).length;
+  const problems = Object.values(per).filter(r => !r.ok).length + (check.noGift?.length || 0);
 
   $('sTotal').textContent = all.length;
   $('sReady').textContent = ready.length;
   $('sMatched').textContent = matched.length;
+  $('sUnique').textContent = open && data.assignments ? uniqueCount : '—';
   $('sUnmatched').textContent = all.length - matched.length;
   $('sSpun').textContent = matched.filter(uid => data.revealed[uid]).length;
+
+  const box = $('checkBox');
+  if (!open) box.innerHTML = '';
+  else if (assignmentsDenied) box.innerHTML = `<div class="status-banner info">Cannot check uniqueness yet. Add the admin read rule for "assignments" in Firebase (see instructions).</div>`;
+  else if (!data.assignments) box.innerHTML = '';
+  else if (problems) box.innerHTML = `<div class="status-banner bad">⚠ ${problems} problem${problems > 1 ? 's' : ''} found. Check the red rows below, then reset the draw and start again.</div>`;
+  else box.innerHTML = `<div class="status-banner success">✓ All ${uniqueCount} matches are unique. Everyone gives 1 gift and receives 1 gift.</div>`;
 
   $('startBtn').disabled = busy || open;
   $('startBtn').textContent = open ? '✅ Exchange Gift Started' : '▶ Start Exchange Gift';
@@ -393,10 +339,13 @@ function render() {
     const u = data.users[uid];
     const n = itemCount(uid);
     const isIn = open && data.included[uid];
-    return `<tr>
+    const r = per[uid];
+    const matchCell = !isIn ? '<td class="no">Not matched yet</td>'
+      : r ? `<td class="${r.cls}">${r.text}</td>` : '<td class="ok">✓ Matched 🔒</td>';
+    return `<tr class="${r && !r.ok ? 'problem' : ''}">
       <td><div class="who">${thumbHtml(uid, u.displayName)}<div>${escapeHtml(u.displayName || u.email)}<small>${escapeHtml(u.email)}</small>${photoOf(uid) ? '' : '<small class="no">No photo yet</small>'}</div></div></td>
       <td class="${n >= MIN_ITEMS ? 'ok' : 'no'}">${n >= MIN_ITEMS ? `✓ ${n} items` : `${n}/${MIN_ITEMS} items`}</td>
-      <td class="${isIn ? 'ok' : 'no'}">${isIn ? '✓ Matched 🔒' : 'Not matched yet'}</td>
+      ${matchCell}
       <td class="${isIn && data.revealed[uid] ? 'ok' : 'wait'}">${!isIn ? '—' : data.revealed[uid] ? '✓ Spun' : 'Waiting to spin'}</td>
       <td>${open ? '' : `<button class="chip-btn danger" data-remove="${escapeHtml(uid)}">Remove</button>`}</td>
     </tr>`;
@@ -410,9 +359,8 @@ function randomInt(max) {
   return buf[0] % max;
 }
 
-// Shuffle everyone into one circle: each person gives to the next one.
-// So everyone gives 1 gift, receives 1 gift, nobody gets themself,
-// and no two people simply swap with each other.
+// One big circle: each person gives to the next one.
+// Everyone gives 1 gift, receives 1 gift, nobody gets themself, no simple swaps.
 function drawCircle(uids) {
   const order = [...uids];
   for (let i = order.length - 1; i > 0; i--) {
@@ -425,7 +373,7 @@ function drawCircle(uids) {
 async function apply(changes, message) {
   busy = true; render();
   try {
-    await update(ref(db), changes); // all changes are saved together, or none
+    await update(ref(db), changes);
     addStatus('success', message);
   } catch (err) {
     addStatus('info', 'Failed: ' + err.message);
@@ -439,17 +387,23 @@ $('startBtn').addEventListener('click', () => {
   let problem = startProblem();
   if (problem) return alertStatus(problem);
   if (!confirm(`Everyone is ready. Start the exchange gift with ${readyUids().length} participants?`)) return;
-  problem = startProblem(); // someone may have joined while the question was open
+  problem = startProblem();
   if (problem) return alertStatus(problem);
+  const uids = readyUids();
+  const assignments = drawCircle(uids);
+  // Safety check before saving: every person must be received exactly once
+  const received = Object.values(assignments).map(a => a.partner);
+  if (new Set(received).size !== uids.length || uids.some(u => assignments[u].partner === u)) {
+    return alertStatus('The draw was not unique. Nothing was saved. Please press Start again.');
+  }
   apply({
     game: { status: 'open', startedAt: serverTimestamp() },
-    assignments: drawCircle(readyUids()),
-    included: Object.fromEntries(readyUids().map(uid => [uid, true])),
+    assignments,
+    included: Object.fromEntries(uids.map(uid => [uid, true])),
     revealed: null,
   }, 'Exchange gift started! Participants can now spin.');
 });
 
-// Remove test or absent accounts, so they do not block the start
 $('rows').addEventListener('click', (e) => {
   const uid = e.target.dataset.remove;
   if (!uid || busy || data.game.status) return;
