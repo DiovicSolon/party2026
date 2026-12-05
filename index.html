@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Secret Santa • Christmas Exchange Gift</title>
+<title>🎁 Secret Santa • Exchange Gift</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234db2ff'/%3E%3Cstop offset='1' stop-color='%231a56ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='k' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23111a33'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23k)'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='13.5' fill='none' stroke='%231a56ff' stroke-opacity='.55' stroke-width='3'/%3E%3Ccircle cx='19' cy='22' r='6.5' fill='url(%23b)'/%3E%3Ccircle cx='45' cy='22' r='6.5' fill='url(%23b)'/%3E%3Cpath d='M6 55a13 13 0 0 1 26 0z' fill='url(%23b)'/%3E%3Cpath d='M32 55a13 13 0 0 1 26 0z' fill='url(%23b)'/%3E%3Cpath d='M23 47l6-6M41 47l-6-6' stroke='%234db2ff' stroke-width='3.5' stroke-linecap='round'/%3E%3Crect x='25' y='28' width='14' height='13' rx='2.5' fill='%23fff'/%3E%3Crect x='30.5' y='28' width='3' height='13' fill='%231a56ff'/%3E%3Crect x='25' y='33' width='14' height='3' fill='%231a56ff'/%3E%3Cpath d='M32 28c-5-6-9-1-5 0zM32 28c5-6 9-1 5 0z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <style>
-  /* ============ DESIGN SYSTEM ============ */
   :root {
     --bg-0:#050608; --bg-2:#10141f;
     --surface:rgba(255,255,255,0.03); --surface-hover:rgba(255,255,255,0.08);
@@ -27,20 +27,19 @@
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { height:100%; overflow-x:hidden; background-color:var(--bg-0); }
-  body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; color:var(--text-0); min-height:100vh; min-height:100dvh; -webkit-font-smoothing:antialiased; position:relative; }
-  body::before, body::after { content:''; position:fixed; border-radius:50%; filter:blur(120px); opacity:.25; pointer-events:none; z-index:0; animation:float 24s ease-in-out infinite; }
-  body::before { width:600px; height:600px; background:radial-gradient(circle,#ff3366 0%,transparent 70%); top:-200px; left:-200px; }
-  body::after { width:700px; height:700px; background:radial-gradient(circle,#8b5cf6 0%,transparent 70%); bottom:-300px; right:-200px; animation-delay:-12s; }
-  @keyframes float { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(60px,-60px) scale(1.1)} }
+  body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; color:var(--text-0); min-height:100vh; min-height:100dvh; -webkit-font-smoothing:antialiased; position:relative;
+    background:radial-gradient(ellipse at 50% -10%,#161a26 0%,#0a0c12 50%,#050608 100%) fixed; }
+  body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+    background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#ffd98a,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 80%,#fff,transparent),radial-gradient(2px 2px at 45% 70%,#aaa,transparent); }
 
   #app { position:relative; z-index:1; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
   .view { display:none; flex:1; animation:fadeIn .6s var(--ease-smooth); }
   .view.active { display:flex; }
   @keyframes fadeIn { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
 
-  /* ============ AUTH ============ */
+  /* AUTH */
   #authView { align-items:center; justify-content:center; padding:24px; }
-  .auth-card { width:100%; max-width:420px; background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01)); border:1px solid var(--border); border-radius:var(--radius-lg); padding:48px 36px; backdrop-filter:blur(32px); box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.1); }
+  .auth-card { width:100%; max-width:420px; background:linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02)); border:1px solid var(--border); border-radius:var(--radius-lg); padding:48px 36px; backdrop-filter:blur(32px); box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.1); }
   .brand { text-align:center; margin-bottom:40px; }
   .brand-icon { display:inline-flex; align-items:center; justify-content:center; width:72px; height:72px; border-radius:20px; background:var(--gradient-brand); font-size:34px; margin-bottom:20px; box-shadow:var(--shadow-glow); animation:pulse 4s ease-in-out infinite; }
   @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
@@ -67,11 +66,11 @@
   .form-error { background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#fca5a5; font-size:13px; padding:14px; border-radius:var(--radius-sm); margin-bottom:20px; display:none; }
   .form-error.show { display:block; }
 
-  /* ============ DASHBOARD ============ */
+  /* DASHBOARD */
   #dashboardView { flex-direction:column; padding:20px; }
-  .topbar { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:var(--radius-md); backdrop-filter:blur(20px); margin-bottom:24px; gap:16px; box-shadow:var(--shadow-sm); }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:var(--radius-md); backdrop-filter:blur(20px); margin-bottom:24px; gap:16px; box-shadow:var(--shadow-sm); }
   .user-chip { display:flex; align-items:center; gap:16px; min-width:0; }
-  .avatar { width:48px; height:48px; border-radius:14px; background:var(--gradient-brand); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; flex-shrink:0; }
+  .avatar { width:48px; height:48px; border-radius:14px; background:var(--gradient-brand); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; flex-shrink:0; overflow:hidden; }
   .user-meta { min-width:0; }
   .user-meta .name { font-size:16px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .user-meta .email { font-size:13px; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -81,46 +80,47 @@
   .container { max-width:1200px; margin:0 auto; width:100%; flex:1; }
   .grid { display:grid; grid-template-columns:1fr; gap:24px; align-items:start; }
   @media (min-width:950px) { .grid{grid-template-columns:1.1fr .9fr} #dashboardView{padding:32px} }
-  .panel { background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01)); border:1px solid var(--border); border-radius:var(--radius-lg); padding:32px; backdrop-filter:blur(24px); position:relative; overflow:hidden; box-shadow:var(--shadow-md); }
+  .panel { background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02)); border:1px solid var(--border); border-radius:var(--radius-lg); padding:32px; backdrop-filter:blur(24px); position:relative; box-shadow:var(--shadow-md); }
   .panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; gap:12px; }
   .panel-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:700; letter-spacing:-.01em; }
   .panel-subtitle { font-size:14px; color:var(--text-1); margin-top:6px; }
 
-  /* Wheel */
-  .wheel-wrap { display:flex; flex-direction:column; align-items:center; gap:32px; padding:10px 0; }
-  .wheel-stage { position:relative; width:min(400px,100%); aspect-ratio:1; display:flex; align-items:center; justify-content:center; }
-  .wheel-pointer { position:absolute; top:-16px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:18px solid transparent; border-right:18px solid transparent; border-top:32px solid var(--accent-gold); filter:drop-shadow(0 6px 16px rgba(255,182,72,0.8)); z-index:10; }
+  /* WHEEL */
+  .wheel-wrap { display:flex; flex-direction:column; align-items:center; padding:24px 0 10px; }
+  .wheel-stage { position:relative; width:min(520px,100%); aspect-ratio:1; margin-top:14px; }
+  .wheel-stage::before { content:''; position:absolute; left:6%; right:6%; bottom:-34px; height:64px; border-radius:50%; z-index:0;
+    background:radial-gradient(ellipse at center,rgba(255,182,72,.35) 0%,rgba(255,51,102,.18) 45%,transparent 72%); border-bottom:3px solid rgba(255,182,72,.45); filter:blur(.5px); }
+  .wheel-pointer { position:absolute; top:-18px; left:50%; transform:translateX(-50%); width:52px; height:56px; z-index:10; filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));
+    background:linear-gradient(180deg,#ff5a5a,#c4001a); clip-path:polygon(0 0,100% 0,50% 100%); }
+  .wheel-pointer::before { content:''; position:absolute; inset:5px 7px 12px; background:linear-gradient(180deg,#ff8a8a,#e01c34); clip-path:polygon(0 0,100% 0,50% 100%); }
   .wheel-pointer.spinning { animation:pointerVibrate .1s ease-in-out infinite alternate; }
-  @keyframes pointerVibrate { from{transform:translateX(-50%) rotate(-6deg)} to{transform:translateX(-50%) translateY(4px) rotate(6deg)} }
-  #wheelCanvas { width:100%; height:100%; border-radius:50%; box-shadow:0 0 0 8px rgba(255,255,255,0.03), 0 24px 64px -10px rgba(0,0,0,0.8), 0 0 100px -20px rgba(255,51,102,0.3); }
-  .wheel-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:76px; height:76px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#2a2f3f,#050608); border:4px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:32px; z-index:5; }
-  .spin-btn { padding:18px 56px; font-size:18px; font-weight:700; font-family:inherit; border-radius:50px; background:var(--gradient-brand); color:#fff; border:none; cursor:pointer; box-shadow:0 12px 40px -10px rgba(255,51,102,0.8); transition:all .4s var(--ease-spring); display:inline-flex; align-items:center; gap:12px; position:relative; overflow:hidden; }
-  .spin-btn:hover:not(:disabled) { transform:translateY(-4px) scale(1.02); }
-  .spin-btn:disabled { opacity:.5; cursor:not-allowed; box-shadow:none; }
+  @keyframes pointerVibrate { from{transform:translateX(-50%) rotate(-5deg)} to{transform:translateX(-50%) translateY(3px) rotate(5deg)} }
+  #wheelCanvas { position:relative; z-index:1; width:100%; height:100%; border-radius:50%; filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+  .spin-btn { position:absolute; z-index:5; top:50%; left:50%; transform:translate(-50%,-50%); width:25%; aspect-ratio:1; border-radius:50%; cursor:pointer; font-family:inherit; font-weight:900; font-style:italic; font-size:clamp(18px,5.2vw,34px); color:#fff; letter-spacing:.01em;
+    background:radial-gradient(circle at 50% 30%,#3a4054 0%,#171a26 55%,#050608 100%); border:7px solid #ffc83a; box-shadow:0 0 0 4px #b97a00,0 0 28px rgba(255,182,72,.6),inset 0 -8px 16px rgba(0,0,0,.5),inset 0 6px 10px rgba(255,255,255,.12); text-shadow:0 3px 0 #000,0 0 14px rgba(255,182,72,.7); transition:transform .3s var(--ease-spring),opacity .3s; }
+  .spin-btn:hover:not(:disabled) { transform:translate(-50%,-50%) scale(1.06); }
+  .spin-btn:disabled { opacity:.65; cursor:not-allowed; filter:saturate(.6); }
 
+  .spin-main { margin-top:64px; padding:18px 56px; font-size:18px; font-weight:700; font-family:inherit; border-radius:50px; background:var(--gradient-brand); color:#fff; border:none; cursor:pointer; box-shadow:0 12px 40px -10px rgba(255,51,102,0.8); transition:all .4s var(--ease-spring); max-width:100%; }
+  .spin-main:hover:not(:disabled) { transform:translateY(-4px) scale(1.02); }
+  .spin-main:disabled { opacity:.5; cursor:not-allowed; box-shadow:none; }
   .admin-link { display:block; margin-top:20px; padding:14px; text-align:center; border:1px dashed var(--border-strong); border-radius:var(--radius-sm); color:var(--text-1); text-decoration:none; font-size:14px; font-weight:600; }
   .admin-link:hover { color:var(--text-0); border-color:var(--accent-gold); }
 
-  /* Photos */
-  .avatar { overflow:hidden; }
+  /* PHOTOS */
   .avatar img, .thumb img { width:100%; height:100%; object-fit:contain; display:block; background:#10141f; }
-  .full-photo { display:block; margin:0 auto 16px; max-width:100%; max-height:min(360px,55vh); width:auto; height:auto; object-fit:contain; border-radius:var(--radius-md); border:3px solid var(--accent-gold); }
+  .full-photo { display:block; margin:0 auto 16px; max-width:100%; max-height:min(360px,50vh); width:auto; height:auto; object-fit:contain; border-radius:var(--radius-md); border:3px solid var(--accent-gold); }
   .thumb img, .full-photo { cursor:zoom-in; }
   .lightbox { position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,0.92); cursor:zoom-out; }
   .lightbox img { width:100%; height:100%; object-fit:contain; }
-  .song-bar { position:fixed; left:16px; right:16px; bottom:16px; z-index:9999; max-width:520px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; background:var(--bg-2); border:1px solid var(--accent-gold); border-radius:var(--radius-md); box-shadow:var(--shadow-lg); }
-  #songLine { font-weight:700; font-size:15px; color:var(--accent-gold); }
-  .song-btn { margin-top:16px; }
   .thumb { width:40px; height:40px; border-radius:50%; overflow:hidden; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; background:var(--gradient-brand); color:#fff; font-size:13px; font-weight:800; }
   .thumb.big { width:110px; height:110px; font-size:30px; border:3px solid var(--accent-gold); }
   .who { display:flex; align-items:center; gap:12px; min-width:0; }
-
   .photo-panel { display:flex; align-items:center; gap:18px; margin-bottom:24px; flex-wrap:wrap; }
   .photo-panel p { font-size:13px; color:var(--text-1); margin:4px 0 10px; }
-  .match-card .thumb.big { margin-bottom:14px; }
 
-  /* Participants */
-  .participants { margin-top:28px; }
+  /* PARTICIPANTS */
+  .participants { margin-top:44px; }
   .participants h4 { font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent-gold); margin-bottom:12px; }
   .participants ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
   .participants li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; background:var(--surface); border:1px solid var(--border); border-radius:10px; font-size:14px; }
@@ -128,10 +128,10 @@
   .participants li > span:last-child { flex-shrink:0; font-size:12px; color:var(--text-2); }
   .participants li.ready > span:last-child { color:var(--success); }
 
-  /* Wishlist */
+  /* WISHLIST */
   .wishlist-form { display:flex; flex-direction:column; gap:14px; }
   #wishlistContainer { display:flex; flex-direction:column; gap:10px; }
-  .wishlist-item { display:flex; gap:10px; align-items:center; transition:all .2s; }
+  .wishlist-item { display:flex; gap:10px; align-items:center; }
   .wishlist-item input { flex:1; min-width:0; padding:14px 16px; background:rgba(0,0,0,0.4); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-0); font-size:14px; font-family:inherit; outline:none; }
   .wishlist-item input:focus { border-color:var(--accent-purple); box-shadow:0 0 0 4px rgba(139,92,246,0.15); }
   .remove-btn { width:40px; height:40px; flex-shrink:0; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); color:var(--danger); border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
@@ -142,12 +142,12 @@
   .chip-btn.danger { color:#fca5a5; border-color:rgba(239,68,68,0.4); }
   .chip-btn:disabled { opacity:.4; cursor:not-allowed; }
 
-  /* Status */
+  /* STATUS */
   .status-banner { padding:16px 20px; border-radius:var(--radius-md); font-size:15px; font-weight:500; margin-bottom:24px; }
   .status-banner.success { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); color:#34d399; }
-  .status-banner.info { background:rgba(139,92,246,0.1); border:1px solid rgba(139,92,246,0.3); color:#a78bfa; }
+  .status-banner.info { background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.35); color:#c4b5fd; }
 
-  /* Match card */
+  /* MATCH CARD + RESULT POPUP */
   .match-card { background:linear-gradient(145deg,rgba(255,51,102,0.1),rgba(139,92,246,0.1)); border:1px solid rgba(255,51,102,0.3); border-radius:var(--radius-lg); padding:32px 20px; text-align:center; margin-bottom:24px; display:none; }
   .match-card.show { display:block; animation:matchPop .8s var(--ease-spring); }
   @keyframes matchPop { from{opacity:0; transform:scale(.9) translateY(20px)} to{opacity:1; transform:scale(1)} }
@@ -158,15 +158,19 @@
   .match-wishlist h4 { font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--accent-gold); margin-bottom:16px; }
   .match-wishlist ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
   .match-wishlist li { font-size:14px; padding:12px 16px; background:rgba(255,255,255,0.03); border-radius:8px; border-left:3px solid var(--accent-red); word-break:break-word; }
+  .song-btn { margin-top:16px; }
+  .result-modal { position:fixed; inset:0; z-index:9990; display:flex; align-items:flex-start; justify-content:center; padding:20px 16px; background:rgba(0,0,0,0.92); backdrop-filter:blur(8px); overflow-y:auto; }
+  .result-card { position:relative; width:100%; max-width:460px; margin:auto; background:linear-gradient(145deg,#1a1d29,#0a0c12); border:2px solid var(--accent-gold); border-radius:var(--radius-lg); padding:36px 22px 24px; text-align:center; box-shadow:0 0 80px -10px rgba(255,182,72,.5),var(--shadow-lg); animation:matchPop .7s var(--ease-spring); }
+  .result-close { position:absolute; top:12px; right:12px; width:40px; height:40px; border-radius:50%; border:1px solid var(--border-strong); background:var(--surface-hover); color:#fff; font-size:20px; cursor:pointer; }
+  .result-card .btn { margin-top:18px; }
 
   #confettiCanvas { position:fixed; inset:0; pointer-events:none; z-index:9998; display:none; }
   #confettiCanvas.show { display:block; }
   .hidden { display:none !important; }
 
   @media (max-width:600px) {
-    .auth-card{padding:36px 24px} .panel{padding:24px 20px} .brand h1{font-size:28px}
+    .auth-card{padding:36px 24px} .panel{padding:24px 16px} .brand h1{font-size:28px}
     .topbar{padding:12px 16px} .panel-title{font-size:22px} .match-name{font-size:32px}
-    .spin-btn{padding:16px 40px; font-size:16px} .wheel-center{width:60px; height:60px; font-size:26px}
   }
 </style>
 </head>
@@ -236,7 +240,7 @@
         <button type="submit" class="btn btn-primary" id="registerBtn">Create Account</button>
       </form>
 
-      <a class="admin-link" href="admin.html">🔐 Login as Admin</a>
+      <a class="admin-link" href="Admin.html">🔐 Login as Admin</a>
     </div>
   </section>
 
@@ -281,9 +285,9 @@
             <div class="wheel-stage">
               <div class="wheel-pointer" id="wheelPointer"></div>
               <canvas id="wheelCanvas" width="1000" height="1000"></canvas>
-              <div class="wheel-center">🎁</div>
+              <button class="spin-btn" id="spinBtn" disabled>SPIN</button>
             </div>
-            <button class="spin-btn" id="spinBtn" disabled>✨ Spin the Wheel</button>
+            <button class="spin-main" id="spinMainBtn" disabled>✨ Spin the Wheel</button>
           </div>
           <div class="participants">
             <h4 id="participantTitle">Participants</h4>
@@ -297,10 +301,10 @@
             <div class="match-label">You are the Secret Santa of</div>
             <div class="match-name" id="matchName">—</div>
             <div class="match-wishlist" id="matchWishlist"></div>
-            <button type="button" class="chip-btn song-btn" id="playSongBtn">🎵 Play Christmas song</button>
+            <button type="button" class="chip-btn song-btn" id="showMatchBtn">🎁 Show my match</button>
           </div>
 
-          <!-- My wishlist (always editable) -->
+          <!-- My wishlist -->
           <div class="panel">
             <div class="panel-header">
               <div>
@@ -326,10 +330,17 @@
 
 <canvas id="confettiCanvas"></canvas>
 
-<div class="song-bar hidden" id="songBar">
-  <span id="songLine" aria-live="polite">🎵 Jingle Bells</span>
-  <button type="button" class="chip-btn" id="stopSongBtn">⏹ Stop</button>
+<!-- RESULT POPUP: music plays until this is closed -->
+<div class="result-modal hidden" id="resultModal">
+  <div class="result-card">
+    <button type="button" class="result-close" id="resultClose" title="Close">✕</button>
+    <div class="match-label">🎉 You are the Secret Santa of</div>
+    <div class="match-name" id="resultName">—</div>
+    <div class="match-wishlist" id="resultWishlist"></div>
+    <button type="button" class="btn btn-primary" id="resultCloseBtn">Close &amp; stop music</button>
+  </div>
 </div>
+
 <div class="lightbox hidden" id="lightbox"><img id="lightboxImg" alt="Full photo"></div>
 
 <script type="module">
@@ -346,7 +357,6 @@ import {
 const firebaseConfig = {
   apiKey: "AIzaSyBcKL9UfQTv0Jhl6aW2Mb2SLJLqWxCNlJc",
   authDomain: "party-a97a5.firebaseapp.com",
-  // IMPORTANT: copy the exact URL from Firebase Console > Realtime Database
   databaseURL: "https://party-a97a5-default-rtdb.firebaseio.com",
   projectId: "party-a97a5",
   storageBucket: "party-a97a5.firebasestorage.app",
@@ -360,31 +370,18 @@ const auth = getAuth(app);
 const db = getDatabase(app);
 
 const ADMIN_EMAIL = 'admin123@secretsanta.app';
-const MIN_ITEMS = 3;      // required to spin
-const DEFAULT_ROWS = 5;   // rows 4 and 5 are optional
+const SONG_FILE = 'jingle.mp3';   // put this file next to index.html
+const MIN_ITEMS = 3;
+const DEFAULT_ROWS = 5;
 const MAX_ITEMS = 20;
 
 // ---- State ----
 const state = {
-  user: null,
-  users: {},       // /users
-  photos: {},      // /photos (profile pictures)
-  wishlists: {},   // /wishlists
-  game: {},        // /game (controlled by admin)
-  included: {},    // /included (who is in the draw)
-  revealed: {},    // /revealed (who already spun)
-  assignment: {},  // /assignments/<my uid> (only I can read it)
+  user: null, users: {}, photos: {}, wishlists: {}, game: {}, included: {}, revealed: {}, assignment: {},
   loaded: { users: false, photos: false, wishlists: false, game: false, included: false, revealed: false, assignment: false },
-  connected: false,
-  isSpinning: false,
-  rotation: 0,
-  dirty: false,          // unsaved typing in the wishlist
-  renderedWishlist: null,
-  shownMatch: null,
-  session: 0,
+  connected: false, isSpinning: false, rotation: 0, dirty: false, renderedWishlist: null, shownMatch: null, session: 0,
 };
 let unsubscribers = [];
-
 const $ = (id) => document.getElementById(id);
 
 function escapeHtml(s) {
@@ -396,9 +393,7 @@ function initials(name) {
   const p = s.split(/\s+/);
   return (p.length >= 2 ? p[0][0] + p[1][0] : s.slice(0, 2)).toUpperCase();
 }
-function getItems(uid) {
-  return Object.values(state.wishlists[uid]?.items || {}).filter(Boolean);
-}
+function getItems(uid) { return Object.values(state.wishlists[uid]?.items || {}).filter(Boolean); }
 function hasWishlist(uid) { return getItems(uid).length >= MIN_ITEMS; }
 function photoOf(uid) {
   const src = state.photos[uid];
@@ -419,7 +414,7 @@ function addStatus(type, msg) {
   statusTimer = setTimeout(() => area.innerHTML = '', 6000);
 }
 
-// ============ AUDIO ============
+// ============ SOUND EFFECTS ============
 const AudioCtor = window.AudioContext || window.webkitAudioContext;
 let audioCtx;
 function initAudio() {
@@ -430,8 +425,7 @@ function initAudio() {
 function playTick(intensity = 1) {
   if (!audioCtx) return;
   const t = audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
   osc.connect(gain); gain.connect(audioCtx.destination);
   osc.type = 'square';
   osc.frequency.setValueAtTime(600, t);
@@ -458,79 +452,54 @@ function playWhoosh() {
   noise.start();
 }
 
-// ============ CHRISTMAS SONG ============
-// If you upload a file named christmas.mp3 beside index.html, it is played.
-// Otherwise the app plays "Jingle Bells" (public domain, 1857) with lyrics.
-const N = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
-const VERSE = 'E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5';
-const MELODY = `${VERSE} E1 D1 D1 E1 D2 G2 ${VERSE} G1 G1 F1 D1 C4`;
-const LYRICS = ['Jingle bells, jingle bells', 'Jingle all the way!', 'Oh what fun it is to ride', 'In a one-horse open sleigh, hey!',
-  'Jingle bells, jingle bells', 'Jingle all the way!', 'Oh what fun it is to ride', 'In a one-horse open sleigh!'];
-const BEAT = 0.27;
-let songNodes = [], songTimers = [], songRun = 0, mp3Promise;
-
-// Called on a tap, so phones allow the sound later
-function loadSong() {
-  initAudio();
-  if (!audioCtx) return;
-  mp3Promise ||= fetch('christmas.mp3')
-    .then(r => r.ok ? r.arrayBuffer() : Promise.reject())
-    .then(b => audioCtx.decodeAudioData(b))
-    .catch(() => null);
+// ============ JINGLE.MP3 ============
+let song;
+function getSong() {
+  if (!song) { song = new Audio(SONG_FILE); song.loop = true; song.preload = 'auto'; }
+  return song;
 }
-
+// Called on the Spin tap so phones allow the sound 25 seconds later
+function unlockSong() {
+  const s = getSong();
+  s.muted = true;
+  s.play().then(() => { s.pause(); s.currentTime = 0; s.muted = false; }).catch(() => { s.muted = false; });
+}
+function playSong() {
+  const s = getSong();
+  s.muted = false; s.currentTime = 0;
+  s.play().catch(() => addStatus('info', `Could not play ${SONG_FILE}. Is the file next to index.html?`));
+}
 function stopSong() {
-  songRun++;
-  songNodes.forEach(n => { try { n.stop(); } catch {} });
-  songTimers.forEach(clearTimeout);
-  songNodes = []; songTimers = [];
-  $('songBar').classList.add('hidden');
+  if (!song) return;
+  song.pause(); song.currentTime = 0;
 }
 
-async function playSong() {
-  loadSong();
+// ============ RESULT POPUP ============
+function fillMatch(uid, nameEl, listEl) {
+  const partner = state.users[uid];
+  if (!partner) return false;
+  const photo = photoOf(uid);
+  nameEl.innerHTML = `${photo ? `<img class="full-photo" src="${escapeHtml(photo)}" alt="">` : ''}<div class="match-title">${escapeHtml(partner.displayName || partner.email)}</div>`;
+  const items = getItems(uid);
+  listEl.innerHTML = items.length
+    ? `<h4>Their Wishlist</h4><ul>${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
+    : `<h4>Their Wishlist</h4><p style="font-size:14px;color:var(--text-2)">No wishlist right now.</p>`;
+  return true;
+}
+function openResult(uid) {
+  if (!fillMatch(uid, $('resultName'), $('resultWishlist'))) return;
+  $('resultModal').classList.remove('hidden');
+  $('resultModal').scrollTop = 0;
+  playSong();
+}
+function closeResult() {
+  $('resultModal').classList.add('hidden');
   stopSong();
-  if (!audioCtx) return;
-  const run = songRun;
-  const mp3 = await Promise.race([mp3Promise, new Promise(r => setTimeout(r, 3000, null))]);
-  if (run !== songRun) return;
-  $('songBar').classList.remove('hidden');
-  const start = audioCtx.currentTime + 0.1;
-
-  if (mp3) {
-    const source = audioCtx.createBufferSource();
-    source.buffer = mp3;
-    source.connect(audioCtx.destination);
-    source.start(start);
-    songNodes.push(source);
-    $('songLine').textContent = '🎄 Merry Christmas! 🎵';
-    songTimers.push(setTimeout(stopSong, mp3.duration * 1000 + 300));
-    return;
-  }
-
-  let at = start;
-  MELODY.split(' ').forEach(token => {
-    const length = parseFloat(token.slice(1)) * BEAT;
-    [[1, 'triangle', 0.18], [2, 'sine', 0.05]].forEach(([octave, type, volume]) => { // bell sound
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.value = N[token[0]] * octave;
-      gain.gain.setValueAtTime(0.0001, at);
-      gain.gain.exponentialRampToValueAtTime(volume, at + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, at + length * 0.95);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(at); osc.stop(at + length);
-      songNodes.push(osc);
-    });
-    at += length;
-  });
-  LYRICS.forEach((line, i) => songTimers.push(setTimeout(() => $('songLine').textContent = `🎵 ${line}`, i * 8 * BEAT * 1000)));
-  songTimers.push(setTimeout(stopSong, (at - start) * 1000 + 600));
 }
-
-$('playSongBtn').addEventListener('click', playSong);
-$('stopSongBtn').addEventListener('click', stopSong);
+$('resultClose').addEventListener('click', closeResult);
+$('resultCloseBtn').addEventListener('click', closeResult);
+$('resultModal').addEventListener('click', (e) => { if (e.target === $('resultModal')) closeResult(); });
+$('showMatchBtn').addEventListener('click', () => { const p = myMatch(); if (p) openResult(p); });
 
 // ============ TAP A PHOTO TO SEE IT FULL ============
 document.addEventListener('click', (e) => {
@@ -598,14 +567,14 @@ $('logoutBtn').addEventListener('click', () => signOut(auth));
 
 // ============ AUTH STATE + REALTIME SYNC ============
 function resetSession() {
-  stopSong();
+  closeResult();
   $('lightbox').classList.add('hidden');
   state.session++;
   unsubscribers.forEach(u => u());
   unsubscribers = [];
   Object.assign(state, {
     users: {}, photos: {}, wishlists: {}, game: {}, included: {}, revealed: {}, assignment: {},
-    loaded: { users: false, wishlists: false, game: false, included: false, revealed: false, assignment: false },
+    loaded: { users: false, photos: false, wishlists: false, game: false, included: false, revealed: false, assignment: false },
     connected: false, isSpinning: false, rotation: 0,
     dirty: false, renderedWishlist: null, shownMatch: null,
   });
@@ -618,7 +587,6 @@ function resetSession() {
 onAuthStateChanged(auth, async (user) => {
   resetSession();
   if (user && user.email === ADMIN_EMAIL) {
-    // The admin is not a participant
     await signOut(auth);
     location.href = 'admin.html';
     return;
@@ -640,7 +608,6 @@ onAuthStateChanged(auth, async (user) => {
 
   const session = state.session;
   try {
-    // Create the profile if it does not exist yet
     const profileRef = ref(db, `users/${user.uid}`);
     const snap = await get(profileRef);
     if (!snap.exists()) {
@@ -648,7 +615,6 @@ onAuthStateChanged(auth, async (user) => {
     }
     if (session !== state.session) return;
 
-    // Live listeners: every change appears instantly on all devices
     unsubscribers.push(onValue(ref(db, '.info/connected'), s => {
       state.connected = s.val() === true;
       render();
@@ -674,7 +640,6 @@ onAuthStateChanged(auth, async (user) => {
 function isOpen() { return state.game.status === 'open'; }
 function isPaused() { return state.game.status === 'paused'; }
 function isStarted() { return isOpen() || isPaused(); }
-// My match is shown only after the admin started and I have spun
 function myMatch() {
   const uid = state.user.uid;
   return isStarted() && state.revealed[uid] ? state.assignment.partner : null;
@@ -692,8 +657,6 @@ function render() {
   renderSpinButton();
 }
 
-// Everyone can see all participants, even if they can't spin yet.
-// Match status is not shown, to keep the pairs secret.
 function renderParticipants() {
   const people = Object.values(state.users);
   $('participantTitle').textContent = `Participants (${people.length})`;
@@ -708,26 +671,29 @@ function renderSpinButton() {
   const btn = $('spinBtn');
   const sub = $('wheelSubtitle');
   const uid = state.user.uid;
-  let label = '✨ Spin the Wheel', text = 'The exchange gift is open. Spin to find your giftee!', enabled = false;
+  let label = 'SPIN', text = 'The exchange gift is open. Spin to find your giftee!', enabled = false;
 
-  if (state.isSpinning) { label = '🎡 Spinning...'; text = 'Good luck!'; }
+  if (state.isSpinning) { label = '…'; text = 'Good luck!'; }
   else if (!allLoaded()) { text = 'Loading...'; }
-  else if (myMatch()) { label = '✅ Matched'; text = 'You already have your Manito/Manita!'; }
-  else if (isStarted() && !state.included[uid]) { label = '🚫 Not in this draw'; text = 'The draw started without you. Ask the admin to restart.'; }
-  else if (!photoOf(uid)) { label = '📸 Upload your photo first'; text = 'A profile photo is required to spin'; }
-  else if (!hasWishlist(uid)) { label = '🔒 Add your wishlist first'; text = `Save at least ${MIN_ITEMS} gift ideas to spin`; }
-  else if (isPaused()) { label = '⏸ Paused by admin'; text = 'Spinning is stopped for now. Please wait.'; }
+  else if (myMatch()) { label = '✓'; text = 'You already have your Manito/Manita!'; }
+  else if (isStarted() && !state.included[uid]) { label = '🚫'; text = 'The draw started without you. Ask the admin to restart.'; }
+  else if (!photoOf(uid)) { label = '📸'; text = 'Upload your photo first. A profile photo is required to spin'; }
+  else if (!hasWishlist(uid)) { label = '🔒'; text = `Add your wishlist first. Save at least ${MIN_ITEMS} gift ideas to spin`; }
+  else if (isPaused()) { label = '⏸'; text = 'Paused by admin. Spinning is stopped for now. Please wait.'; }
   else if (!isOpen()) {
     const people = Object.keys(state.users);
     const ready = people.filter(isReady).length;
-    label = '⏳ Waiting for admin';
-    text = ready < people.length ? `Not everyone is ready yet (${ready}/${people.length})` : 'Everyone is ready! Waiting for the admin to start';
+    label = '⏳';
+    text = ready < people.length ? `Waiting for admin. Not everyone is ready yet (${ready}/${people.length})` : 'Everyone is ready! Waiting for the admin to start';
   }
   else if (!state.connected) { text = 'Reconnecting...'; }
   else { enabled = !!state.assignment.partner; }
 
+  const FULL = { 'SPIN':'✨ Spin the Wheel', '…':'🎡 Spinning...', '✓':'✅ Matched', '🚫':'🚫 Not in this draw', '📸':'📸 Upload your photo first', '🔒':'🔒 Add your wishlist first', '⏸':'⏸ Paused by admin', '⏳':'⏳ Waiting for admin' };
   btn.textContent = label;
   btn.disabled = !enabled;
+  $('spinMainBtn').textContent = FULL[label] || '✨ Spin the Wheel';
+  $('spinMainBtn').disabled = !enabled;
   sub.textContent = text;
 }
 
@@ -739,14 +705,7 @@ function renderMatch() {
     state.shownMatch = null;
     return;
   }
-  const partner = state.users[partnerUid];
-  if (!partner) return;
-  const photo = photoOf(partnerUid);
-  $('matchName').innerHTML = `${photo ? `<img class="full-photo" src="${escapeHtml(photo)}" alt="">` : ''}<div class="match-title">${escapeHtml(partner.displayName || partner.email)}</div>`;
-  const items = getItems(partnerUid);
-  $('matchWishlist').innerHTML = items.length
-    ? `<h4>Their Wishlist</h4><ul>${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`
-    : `<h4>Their Wishlist</h4><p style="font-size:14px;color:var(--text-2)">No wishlist right now.</p>`;
+  if (!fillMatch(partnerUid, $('matchName'), $('matchWishlist'))) return;
   if (state.shownMatch !== partnerUid) {
     card.classList.add('show');
     state.shownMatch = partnerUid;
@@ -762,7 +721,6 @@ function renderMyPhoto() {
   $('photoBtn').textContent = photoOf(uid) ? 'Change photo' : 'Upload photo';
 }
 
-// Shrink the whole picture (no cropping, same aspect ratio)
 async function shrinkImage(file) {
   const url = URL.createObjectURL(file);
   try {
@@ -805,13 +763,12 @@ $('photoInput').addEventListener('change', async (e) => {
   }
 });
 
-// ============ WISHLIST (add / edit / delete) ============
+// ============ WISHLIST ============
 function renderMyWishlist() {
   if (!state.loaded.wishlists) return;
   const items = getItems(state.user.uid);
   $('deleteWishBtn').disabled = items.length === 0;
   const key = JSON.stringify(items);
-  // Never overwrite what the user is still typing
   if (state.dirty || key === state.renderedWishlist) return;
   state.renderedWishlist = key;
   $('wishlistContainer').innerHTML = '';
@@ -895,17 +852,12 @@ $('deleteWishBtn').addEventListener('click', async () => {
   }
 });
 
-// ============ WHEEL ============
+// ============ WHEEL (golden frame, light bulbs, photo slices) ============
 const canvas = $('wheelCanvas');
 const ctx = canvas.getContext('2d');
-const PALETTE = ['#ff3366','#ffb648','#8b5cf6','#10b981','#3b82f6','#f43f5e','#f59e0b','#a855f7','#06b6d4','#fb7185','#eab308','#22c55e','#38bdf8','#c084fc','#f97316'];
+const PALETTE = ['#4f6fd8','#a24bd6','#6b7280','#2f9e6f','#d86a4f','#3b82f6','#c9487a','#7c5cf0'];
+const BULBS = 24;
 let wheelSegments = [];
-
-function shade(hex, pct) {
-  const num = parseInt(hex.slice(1), 16);
-  const c = v => Math.max(0, Math.min(255, v + pct));
-  return '#' + ((c(num >> 16) << 16) | (c((num >> 8) & 255) << 8) | c(num & 255)).toString(16).padStart(6, '0');
-}
 
 const imageCache = {};
 function getImage(uid) {
@@ -926,155 +878,115 @@ function getWheelPeople() {
   return Object.values(state.users).filter(p => p.uid !== state.user?.uid);
 }
 
-// Largest rectangle with the photo's aspect ratio that fits inside a slice,
-// between the center button (inner) and the name band (outer)
-function fitInSlice(aspect, half, inner, outer) {
-  const slope = half < Math.PI / 2 - 0.01 ? Math.tan(half) : Infinity;
-  let best = { width: 0, height: 0, bottom: inner };
-  for (let bottom = inner; bottom < outer; bottom += 3) {
-    const a = aspect * aspect / 4 + 1;
-    const byCircle = (-bottom + Math.sqrt(bottom * bottom - a * (bottom * bottom - outer * outer))) / a;
-    const height = Math.min(byCircle, 2 * bottom * slope / aspect);
-    if (height > best.height) best = { width: height * aspect, height, bottom };
-  }
-  return best;
-}
-
-// Name written along the outer edge, so it does not cover the face
-function drawCurvedName(name, radius, anglePer) {
-  const n = wheelSegments.length;
-  const textRadius = radius - 36;
-  ctx.font = `700 ${Math.max(18, Math.min(38, 600 / n))}px Inter, sans-serif`;
-  const maxWidth = textRadius * Math.min(anglePer, Math.PI) * 0.82;
-  let text = name;
-  while (text.length > 1 && ctx.measureText(text).width > maxWidth) text = text.replace(/.…?$/, '') + '…';
-  ctx.fillStyle = '#fff';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  let angle = -ctx.measureText(text).width / 2 / textRadius;
-  for (const ch of text) {
-    const half = ctx.measureText(ch).width / 2 / textRadius;
-    angle += half;
-    ctx.save();
-    ctx.rotate(angle);
-    ctx.fillText(ch, 0, -textRadius);
-    ctx.restore();
-    angle += half;
-  }
-}
-
 function drawWheel() {
   if (!state.isSpinning) wheelSegments = getWheelPeople();
-  const size = canvas.width, cx = size / 2, cy = size / 2, radius = size / 2 - 30;
+  const size = canvas.width, cx = size / 2, cy = size / 2;
+  const R = size / 2 - 8;      // outer edge of gold frame
+  const rs = R - 50;           // radius of the photo slices
   ctx.clearRect(0, 0, size, size);
+
+  // Gold frame
+  const gold = ctx.createLinearGradient(0, 0, size, size);
+  gold.addColorStop(0, '#ffe58f'); gold.addColorStop(0.35, '#f6a623'); gold.addColorStop(0.65, '#b86e00'); gold.addColorStop(1, '#ffd36b');
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = gold; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, R - 3, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, rs + 6, 0, Math.PI * 2); ctx.fillStyle = '#0a0c12'; ctx.fill();
 
   const n = wheelSegments.length;
   if (!n) {
-    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.fillStyle = '#10141f'; ctx.fill();
-    return;
-  }
-  const anglePer = (Math.PI * 2) / n;
+    ctx.beginPath(); ctx.arc(cx, cy, rs, 0, Math.PI * 2); ctx.fillStyle = '#10141f'; ctx.fill();
+  } else {
+    const anglePer = (Math.PI * 2) / n;
+    wheelSegments.forEach((seg, i) => {
+      const start = i * anglePer + state.rotation;
+      const half = anglePer / 2;
+      const label = seg.displayName || displayNameFromEmail(seg.email || '?');
 
-  wheelSegments.forEach((seg, i) => {
-    const start = i * anglePer + state.rotation;
-    const color = PALETTE[i % PALETTE.length];
-    ctx.beginPath(); ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, radius, start, start + anglePer); ctx.closePath();
-    const grad = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius);
-    grad.addColorStop(0, shade(color, 30));
-    grad.addColorStop(1, shade(color, -30));
-    ctx.fillStyle = grad; ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(start + half + Math.PI / 2); // this slice now points up
 
-    const label = seg.displayName || displayNameFromEmail(seg.email || '?');
-    const half = anglePer / 2;
-
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(start + half + Math.PI / 2); // the slice now points up
-
-    // Everything below stays inside this slice
-    ctx.beginPath();
-    if (n > 1) ctx.moveTo(0, 0);
-    ctx.arc(0, 0, radius, -Math.PI / 2 - half, -Math.PI / 2 + half);
-    ctx.closePath();
-    ctx.save();
-    ctx.clip();
-
-    const img = getImage(seg.uid);
-    if (img) {
-      const w = img.naturalWidth, h = img.naturalHeight;
-      // Soft background: the same photo, darkened, covering the slice
-      const cover = Math.max(radius * 2 / w, radius * 2 / h);
-      ctx.drawImage(img, -w * cover / 2, -radius / 2 - h * cover / 2, w * cover, h * cover);
-      ctx.fillStyle = 'rgba(5,6,8,0.7)';
-      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
-      // Front: the WHOLE photo, as large as fits inside the slice
-      const box = fitInSlice(w / h, half, 100, radius - 76);
-      ctx.drawImage(img, -box.width / 2, -(box.bottom + box.height), box.width, box.height);
-    } else {
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = `800 ${Math.max(24, Math.min(110, 700 / n))}px Inter, sans-serif`;
-      ctx.fillText(label.slice(0, 2).toUpperCase(), 0, -radius * 0.55);
-    }
-
-    // Dark band behind the name
-    ctx.beginPath();
-    ctx.arc(0, 0, radius - 36, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 72; ctx.stroke();
-    drawCurvedName(label, radius, anglePer);
-    ctx.restore();
-
-    ctx.restore();
-  });
-
-  ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 6; ctx.stroke();
-  for (let i = 0; i < n; i++) {
-    const a = i * anglePer + state.rotation;
-    if (n > 1) { // divider between slices
       ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.stroke();
+      if (n > 1) ctx.moveTo(0, 0);
+      ctx.arc(0, 0, rs, -Math.PI / 2 - half, -Math.PI / 2 + half);
+      ctx.closePath();
+      ctx.fillStyle = PALETTE[i % PALETTE.length]; ctx.fill();
+      ctx.save();
+      ctx.clip();
+
+      const img = getImage(seg.uid);
+      if (img) {
+        // Photo fills the whole slice (centered, cropped to fit)
+        const boxW = 2 * rs * Math.sin(Math.min(half, Math.PI / 2)), boxH = rs;
+        const cover = Math.max(boxW / img.naturalWidth, boxH / img.naturalHeight) * 1.05;
+        const w = img.naturalWidth * cover, h = img.naturalHeight * cover;
+        ctx.drawImage(img, -w / 2, -rs * 0.55 - h / 2, w, h);
+      } else {
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = `800 ${Math.max(24, Math.min(110, 700 / n))}px Inter, sans-serif`;
+        ctx.fillText(label.slice(0, 2).toUpperCase(), 0, -rs * 0.55);
+      }
+      ctx.restore();
+      ctx.restore();
+    });
+
+    // White dividers
+    if (n > 1) {
+      for (let i = 0; i < n; i++) {
+        const a = i * anglePer + state.rotation;
+        ctx.beginPath(); ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(a) * rs, cy + Math.sin(a) * rs);
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke();
+      }
     }
-    ctx.beginPath();
-    ctx.arc(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, 8, 0, Math.PI * 2);
-    ctx.fillStyle = '#fff'; ctx.fill();
+  }
+  ctx.beginPath(); ctx.arc(cx, cy, rs, 0, Math.PI * 2); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke();
+
+  // Blinking light bulbs on the frame
+  const phase = Math.floor(performance.now() / (state.isSpinning ? 120 : 600)) % 2;
+  for (let i = 0; i < BULBS; i++) {
+    const a = (i / BULBS) * Math.PI * 2;
+    const on = (i + phase) % 2 === 0;
+    const bx = cx + Math.cos(a) * (R - 25), by = cy + Math.sin(a) * (R - 25);
+    ctx.save();
+    ctx.shadowColor = '#fff2b0'; ctx.shadowBlur = on ? 24 : 0;
+    ctx.beginPath(); ctx.arc(bx, by, 11, 0, Math.PI * 2);
+    ctx.fillStyle = on ? '#fffbe0' : '#d9981e'; ctx.fill();
+    ctx.restore();
   }
 }
+setInterval(() => { if (state.user && !state.isSpinning) drawWheel(); }, 600);
 
 // ============ 25-SECOND CINEMATIC SPIN ============
 const easeOut = (p, k) => 1 - Math.pow(1 - p, k);
 const easeInOut = (p) => (1 - Math.cos(Math.PI * p)) / 2;
 
-// Returns 0..1 with no jumps between phases
 function spinProgress(t) {
-  if (t < 0.28) return 0.55 * easeOut(t / 0.28, 1.6);                      // 0-7s fast
-  if (t < 0.40) return 0.55 - 0.02 * easeInOut((t - 0.28) / 0.12);         // 7-10s reverse
-  if (t < 0.64) return 0.53 + 0.29 * easeInOut((t - 0.40) / 0.24);         // 10-16s fast again
-  if (t < 0.80) {                                                          // 16-20s suspense
+  if (t < 0.28) return 0.55 * easeOut(t / 0.28, 1.6);
+  if (t < 0.40) return 0.55 - 0.02 * easeInOut((t - 0.28) / 0.12);
+  if (t < 0.64) return 0.53 + 0.29 * easeInOut((t - 0.40) / 0.24);
+  if (t < 0.80) {
     const p = (t - 0.64) / 0.16;
     return 0.82 + 0.06 * easeInOut(p) - 0.025 * Math.pow(Math.sin(Math.PI * p), 2);
   }
-  return 0.88 + 0.12 * easeOut(Math.min(1, (t - 0.80) / 0.20), 3);         // 20-25s slow stop
+  return 0.88 + 0.12 * easeOut(Math.min(1, (t - 0.80) / 0.20), 3);
 }
 
 $('spinBtn').addEventListener('click', spinWheel);
+$('spinMainBtn').addEventListener('click', spinWheel);
 
 async function spinWheel() {
   const uid = state.user?.uid;
   if (!uid || state.isSpinning || !isOpen() || !state.included[uid] || myMatch()) return;
   if (!isReady(uid)) return addStatus('info', 'Upload your photo and save your wishlist before spinning.');
-  loadSong();
-  stopSong();
+  initAudio();
+  unlockSong();
 
   const session = state.session;
-  wheelSegments = getWheelPeople(); // freeze the wheel during the spin
+  wheelSegments = getWheelPeople();
   state.isSpinning = true;
   renderSpinButton();
 
-  // 1. The pairs were already drawn when the admin pressed Start
   const partnerUid = state.assignment.partner;
   try {
     if (!partnerUid) throw new Error('Your match is not ready yet.');
@@ -1088,7 +1000,6 @@ async function spinWheel() {
   }
   if (session !== state.session) return;
 
-  // 2. Spin so the pointer stops exactly on the reserved person
   $('wheelPointer').classList.add('spinning');
   if (!wheelSegments.some(p => p.uid === partnerUid)) wheelSegments = getWheelPeople();
   const index = wheelSegments.findIndex(p => p.uid === partnerUid);
@@ -1122,15 +1033,13 @@ async function spinWheel() {
     drawWheel();
     $('wheelPointer').classList.remove('spinning');
     state.isSpinning = false;
-    // Keep the wheel where it stopped, then show the result
     renderMyWishlist();
     renderMatch();
     renderParticipants();
     renderSpinButton();
     if (!myMatch()) return addStatus('info', 'The admin reset the exchange gift.');
-    addStatus('success', `Your Manito/Manita is ${state.users[partnerUid]?.displayName || 'ready'}! 🎉`);
     fireConfetti();
-    playSong();
+    openResult(partnerUid);   // shows the selected user + plays jingle.mp3 until closed
   }
   requestAnimationFrame(frame);
 }
